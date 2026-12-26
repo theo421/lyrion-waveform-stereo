@@ -1,0 +1,119 @@
+PLUGIN_WAVESTEREO
+	EN	Waveform Stereo
+	NL	Waveform Stereo
+
+PLUGIN_WAVESTEREO_DESC
+	EN	Measures the waveform of every track in the local library in stereo and at its own sample rate, with the dynamic range (DR), in the background, next to Waveform. WaveformTigo shows these waveforms when they are there.
+	NL	Meet op de achtergrond de golfvorm van elk nummer in de lokale bibliotheek in stereo en op de eigen samplefrequentie, met het dynamisch bereik (DR), naast Waveform. WaveformTigo toont deze golfvormen als ze er zijn.
+
+PLUGIN_WAVESTEREO_SCAN
+	EN	Library scan
+	NL	Bibliotheek scannen
+
+PLUGIN_WAVESTEREO_SCAN_DESC
+	EN	Goes through the whole library at low priority, PCM files first and DSD last. The first pass over a large library can take days; after that only new and changed tracks are done, after each library scan of the server. A track that starts playing, and the next one in the playlist, always go first, even with the scan off.
+	NL	Loopt met lage prioriteit de hele bibliotheek door, eerst de PCM-bestanden en als laatste DSD. De eerste ronde door een grote bibliotheek kan dagen duren; daarna worden alleen nieuwe en gewijzigde nummers gedaan, na elke bibliotheekscan van de server. Een nummer dat begint te spelen en het volgende in de playlist gaan altijd voor, ook als het scannen uit staat.
+
+PLUGIN_WAVESTEREO_SCAN_ON
+	EN	Scan the library in the background
+	NL	De bibliotheek op de achtergrond scannen
+
+PLUGIN_WAVESTEREO_JOBS
+	EN	Tracks at the same time
+	NL	Nummers tegelijk
+
+PLUGIN_WAVESTEREO_JOBS_DESC
+	EN	How many tracks are computed at the same time, one per processor core. More is faster, as long as the disk keeps up; everything still runs at the lowest priority, so playback is not disturbed. Automatic uses half of the cores.
+	NL	Hoeveel nummers tegelijk worden berekend, één per processorkern. Meer is sneller, zolang de schijf het bijhoudt; alles draait nog steeds met de laagste prioriteit, dus het afspelen wordt niet gestoord. Automatisch gebruikt de helft van de kernen.
+
+PLUGIN_WAVESTEREO_JOBS_AUTO
+	EN	Automatic
+	NL	Automatisch
+
+PLUGIN_WAVESTEREO_CORES
+	EN	Processor cores
+	NL	Processorkernen
+
+PLUGIN_WAVESTEREO_DR_DONE
+	EN	Dynamic range
+	NL	Dynamisch bereik
+
+PLUGIN_WAVESTEREO_STATUS
+	EN	Status
+	NL	Status
+
+PLUGIN_WAVESTEREO_STATUS_DESC
+	EN	Tracks with a waveform, and tracks with a measured dynamic range, out of all local tracks in a supported format (FLAC, ALAC, APE, WavPack, WAV, AIFF, MP3, AAC, Ogg, Opus, DSF, DFF). Waveforms from an earlier version stay and get their dynamic range in the next pass. Reload the page to refresh.
+	NL	Nummers met een golfvorm, en nummers met een gemeten dynamisch bereik, van alle lokale nummers in een ondersteund formaat (FLAC, ALAC, APE, WavPack, WAV, AIFF, MP3, AAC, Ogg, Opus, DSF, DFF). Golfvormen van een eerdere versie blijven staan en krijgen hun dynamisch bereik in de volgende ronde. Laad de pagina opnieuw voor de nieuwe stand.
+
+PLUGIN_WAVESTEREO_DONE
+	EN	Done
+	NL	Klaar
+
+PLUGIN_WAVESTEREO_FAILED
+	EN	could not be read
+	NL	niet te lezen
+
+PLUGIN_WAVESTEREO_NOW
+	EN	Now
+	NL	Nu
+
+PLUGIN_WAVESTEREO_ALL_DONE
+	EN	The whole library is done.
+	NL	De hele bibliotheek is klaar.
+
+PLUGIN_WAVESTEREO_SCAN_OFF
+	EN	The scan is off.
+	NL	Het scannen staat uit.
+
+PLUGIN_WAVESTEREO_HALTED
+	EN	Paused: many tracks in a row could not be read. The reason is in the server log (Waveform, ERROR). The scan continues when a track succeeds, after the next library rescan, or when you switch the scan off and on.
+	NL	Gepauzeerd: veel nummers achter elkaar waren niet te lezen. De reden staat in het serverlog (Waveform, ERROR). Het scannen gaat verder als een nummer lukt, na de volgende bibliotheekscan, of als je het scannen uit en weer aan zet.
+
+PLUGIN_WAVESTEREO_IDLE
+	EN	Waiting (the library scan of the server runs, or the next step is about to start).
+	NL	Wacht (de server scant de bibliotheek, of de volgende stap begint zo).
+
+PLUGIN_WAVESTEREO_WINDOWS
+	EN	Waveform does not run on Windows yet, so no waveforms are computed. It works on Linux, piCorePlayer included.
+	NL	Waveform werkt nog niet op Windows, dus er worden geen golfvormen berekend. Het werkt op Linux, ook op piCorePlayer.
+
+PLUGIN_WAVESTEREO_NO_SOX
+	EN	The sox program that comes with the server was not found, so no waveforms are computed.
+	NL	Het programma sox dat bij de server hoort is niet gevonden, dus er worden geen golfvormen berekend.
+
+PLUGIN_WAVESTEREO_FAILED_LIST
+	EN	Failed tracks
+	NL	Mislukte nummers
+
+PLUGIN_WAVESTEREO_FAILED_LIST_DESC
+	EN	Tracks whose waveform could not be computed, with the error from sox or the decoder. A failed track is tried again after a week, or when its file changes. To try them all now, tick the box and save.
+	NL	Nummers waarvan de golfvorm niet berekend kon worden, met de foutmelding van sox of de decoder. Een mislukt nummer wordt na een week opnieuw geprobeerd, of als het bestand verandert. Vink het vakje aan en sla op om ze nu allemaal opnieuw te proberen.
+
+PLUGIN_WAVESTEREO_FAILED_TRACKS
+	EN	failed tracks
+	NL	mislukte nummers
+
+PLUGIN_WAVESTEREO_FAILED_NEWEST
+	EN	the newest
+	NL	de nieuwste
+
+PLUGIN_WAVESTEREO_FAILED_NO_REASON
+	EN	no reason stored (failed before version 0.6.5)
+	NL	geen reden bewaard (mislukt vóór versie 0.6.5)
+
+PLUGIN_WAVESTEREO_RETRY_ON
+	EN	Try the failed tracks again
+	NL	De mislukte nummers opnieuw proberen
+
+PLUGIN_WAVESTEREO_CLEAR
+	EN	Start over
+	NL	Opnieuw beginnen
+
+PLUGIN_WAVESTEREO_CLEAR_DESC
+	EN	Deletes all stored waveforms; they are computed again.
+	NL	Wist alle bewaarde golfvormen; ze worden opnieuw berekend.
+
+PLUGIN_WAVESTEREO_CLEAR_ON
+	EN	Delete all waveforms when saving
+	NL	Alle golfvormen wissen bij het opslaan

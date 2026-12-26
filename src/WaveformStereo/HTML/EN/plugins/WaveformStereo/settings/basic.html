@@ -1,0 +1,60 @@
+[% PROCESS settings/header.html %]
+
+	[% WRAPPER setting title="PLUGIN_WAVESTEREO_SCAN" desc="PLUGIN_WAVESTEREO_SCAN_DESC" %]
+		<input type="checkbox" name="pref_scan" id="pref_scan" value="1" [% IF prefs.pref_scan %]checked[% END %]>
+		<label for="pref_scan">[% "PLUGIN_WAVESTEREO_SCAN_ON" | string %]</label>
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_WAVESTEREO_JOBS" desc="PLUGIN_WAVESTEREO_JOBS_DESC" %]
+		<select name="pref_jobs" id="pref_jobs">
+			<option value="0" [% IF !prefs.pref_jobs %]selected[% END %]>[% "PLUGIN_WAVESTEREO_JOBS_AUTO" | string %] ([% autoJobs %])</option>
+			[% FOREACH o = jobOptions %]
+			<option value="[% o.value %]" [% IF prefs.pref_jobs == o.value %]selected[% END %]>[% o.value %]</option>
+			[% END %]
+		</select>
+		<span>[% "PLUGIN_WAVESTEREO_CORES" | string %]: [% waveStatus.cores %]</span>
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_WAVESTEREO_STATUS" desc="PLUGIN_WAVESTEREO_STATUS_DESC" %]
+		[% IF waveStatus.windows %]
+		<div>[% "PLUGIN_WAVESTEREO_WINDOWS" | string %]</div>
+		[% ELSIF !waveStatus.sox %]
+		<div>[% "PLUGIN_WAVESTEREO_NO_SOX" | string %]</div>
+		[% ELSE %]
+		<div>[% "PLUGIN_WAVESTEREO_DONE" | string %]: [% waveStatus.done %] / [% waveStatus.total %] ([% waveStatus.percent %]%)[% IF waveStatus.failed %], [% "PLUGIN_WAVESTEREO_FAILED" | string %]: [% waveStatus.failed %][% END %]</div>
+		<div>[% "PLUGIN_WAVESTEREO_DR_DONE" | string %]: [% waveStatus.dr_done %] / [% waveStatus.total %] ([% waveStatus.dr_percent %]%)</div>
+		<div>
+			[% IF waveStatus.running_paths.size %][% "PLUGIN_WAVESTEREO_NOW" | string %]:
+			[% FOREACH p = waveStatus.running_paths %]<div>[% p | html %]</div>[% END %]
+			[% ELSIF waveStatus.halted %][% "PLUGIN_WAVESTEREO_HALTED" | string %]
+			[% ELSIF waveStatus.scan_done %][% "PLUGIN_WAVESTEREO_ALL_DONE" | string %]
+			[% ELSIF !waveStatus.scan %][% "PLUGIN_WAVESTEREO_SCAN_OFF" | string %]
+			[% ELSE %][% "PLUGIN_WAVESTEREO_IDLE" | string %][% END %]
+		</div>
+		[% END %]
+	[% END %]
+
+	[% IF waveStatus.failures.size %]
+	[% WRAPPER setting title="PLUGIN_WAVESTEREO_FAILED_LIST" desc="PLUGIN_WAVESTEREO_FAILED_LIST_DESC" %]
+		<details>
+			<summary>[% waveStatus.failed %] [% "PLUGIN_WAVESTEREO_FAILED_TRACKS" | string %][% IF waveStatus.failed > waveStatus.failures.size %] ([% "PLUGIN_WAVESTEREO_FAILED_NEWEST" | string %] [% waveStatus.failures.size %])[% END %]</summary>
+			[% FOREACH f = waveStatus.failures %]
+			<div style="margin: 6px 0 0 1em;">
+				<div>[% f.path | html %]</div>
+				<div style="opacity: 0.7; white-space: pre-wrap; word-break: break-word;">[% IF f.error %][% f.error | html %][% ELSE %][% "PLUGIN_WAVESTEREO_FAILED_NO_REASON" | string %][% END %]</div>
+			</div>
+			[% END %]
+		</details>
+		<div style="margin-top: 8px;">
+			<input type="checkbox" name="retryFailed" id="retryFailed" value="1">
+			<label for="retryFailed">[% "PLUGIN_WAVESTEREO_RETRY_ON" | string %]</label>
+		</div>
+	[% END %]
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_WAVESTEREO_CLEAR" desc="PLUGIN_WAVESTEREO_CLEAR_DESC" %]
+		<input type="checkbox" name="clearAll" id="clearAll" value="1">
+		<label for="clearAll">[% "PLUGIN_WAVESTEREO_CLEAR_ON" | string %]</label>
+	[% END %]
+
+[% PROCESS settings/footer.html %]
