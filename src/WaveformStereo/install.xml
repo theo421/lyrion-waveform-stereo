@@ -6,7 +6,7 @@
     <maxVersion>*</maxVersion>
   </targetApplication>
   <optionsURL>plugins/WaveformStereo/settings/basic.html</optionsURL>
-  <creator>Theo (based on Waveform by nas963)</creator>
+  <creator>Tigo72 (based on Waveform by nas963)</creator>
   <version>0.1.0</version>
   <name>PLUGIN_WAVESTEREO</name>
   <description>PLUGIN_WAVESTEREO_DESC</description>
