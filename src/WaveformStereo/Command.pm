@@ -66,6 +66,28 @@ sub item {
 		(defined $a{id} ? (id => $a{id}) : ()), ($bits ? (bits => $bits + 0) : ()) };
 }
 
+# wav_is_mpeg($file) -> 1 when a .wav holds MP3 or MPEG audio (format 0x55 or 0x50, also in WAVE_FORMAT_EXTENSIBLE):
+# sox does not read that as WAV ("WAV file encoding `MP3' is not supported"), but reads it as MP3, as for an .mp3 in a RIFF wrapper
+sub wav_is_mpeg {
+	my ($file) = @_;
+	open my $fh, '<:raw', $file or return 0;
+	my $n = read $fh, my $h, 4096;
+	close $fh;
+	return 0 unless ($n // 0) >= 12 && substr($h, 0, 4) eq 'RIFF' && substr($h, 8, 4) eq 'WAVE';
+	my $at = 12;
+	while ($at + 8 <= length $h) {
+		my ($id, $size) = (substr($h, $at, 4), unpack 'V', substr($h, $at + 4, 4));
+		if ($id eq 'fmt ') {
+			return 0 if $at + 10 > length $h;
+			my $tag = unpack 'v', substr($h, $at + 8, 2);
+			$tag = unpack 'v', substr($h, $at + 32, 2) if $tag == 0xFFFE && $at + 34 <= length $h;    # the subformat GUID
+			return $tag == 0x55 || $tag == 0x50 ? 1 : 0;
+		}
+		$at += 8 + $size + ($size % 2);
+	}
+	return 0;
+}
+
 # flac_bits($file) -> bits per sample from the FLAC STREAMINFO block, or undef (when the library does not know)
 sub flac_bits {
 	my ($file) = @_;
@@ -109,7 +131,9 @@ sub build {
 	#    FLAC and MP3 are named with -t, because sox goes by the extension and the header: some .mp3 files
 	#    are MP3 inside a WAV (RIFF) wrapper ("WAV file encoding `MP3' is not supported"), and a FLAC with a
 	#    short 8.3 name such as 06-THE~1.FLA has an extension sox does not know.
-	my @sox = ($a{sox}, '-V1', '-D', (@dec ? ('--ignore-length', '-t', 'wav', '-') : (($SOX_TYPE{$type} ? ('-t', $SOX_TYPE{$type}) : ()), $it->{file})),
+	#    A .wav with MP3 inside is read as MP3 too.
+	my $sox_type = $SOX_TYPE{$type} // ($type eq 'wav' && wav_is_mpeg($it->{file}) ? 'mp3' : undef);
+	my @sox = ($a{sox}, '-V1', '-D', (@dec ? ('--ignore-length', '-t', 'wav', '-') : (($sox_type ? ('-t', $sox_type) : ()), $it->{file})),
 		'-t', 'wav', '-e', 'signed', '-b', '16', '-c', '2', '-');
 	push @sox, 'trim', _num($it->{start}), (defined $it->{end} ? '=' . _num($it->{end}) : ()) if defined $it->{start};
 	push @sox, 'rate', '-m', DSD_RATE, 'sinc', '-24k' if ($TYPES{$type} // 0) == 1;
