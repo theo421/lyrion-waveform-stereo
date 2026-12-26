@@ -4,6 +4,8 @@ Measures the waveform of every track in the local library **in stereo and at the
 
 Based on Waveform by nas963 (GPL-2.0).
 
+Made for personal use, and there is no support for it. Anyone may use it, as it is.
+
 ## What is measured differently
 
 Waveform makes its waveform from a mono mix, with a low-pass at 10 kHz and at 11025 Hz. That is fine for a picture, but the peaks, the dB values and the dynamics (peak to RMS) come out a few dB too low. WaveformStereo measures, in one pass over the decoded stereo PCM:
